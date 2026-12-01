@@ -112,6 +112,7 @@
                 \includepdf{\@AJ@coverpage}
             }{%
                 \input{\@AJ@coverpage}
+                \cleardoublepage
             }
         }%
         \pagestyle{fancy}       % 封面插入完毕后，恢复 fancy 页眉页脚风格

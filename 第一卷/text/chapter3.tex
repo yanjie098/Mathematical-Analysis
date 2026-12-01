@@ -3506,3 +3506,255 @@ $$
 \qquad\d^0u=u,\quad\d^0v=v.
 $$
 Leibniz 最初建立的公式, 原本就是关于微分的.
+
+\subsection{高阶微分形式不变性的破坏}\label{subsec:120}
+在 \emref{subsec:106} 中, 我们已经看到一阶微分具有形式不变性.
+那么高阶微分是否也有这种性质?
+其实只要考察二阶微分就可以回答这个问题.
+
+设 $y=f(x)$, $x=\varphi(t)$, 因而 $y=f(\varphi(t))$ 是 $t$ 的复合函数.
+假定 $f$ 和 $\varphi$ 在所考察的对应区间内都有有限的一阶和二阶导数.
+取 $t$ 为自变量, 则一阶微分仍可写成
+\begin{center}$
+\d y=y'_x\d x,
+$\end{center}
+其中 $\d x=x'_t\d t$. 固定 $\d t$ 时, $\d x$ 是 $t$ 的函数.
+再关于 $t$ 求一次微分, 由乘积的微分法则得
+$$
+\d^2y=\d(y'_x\d x)=\d y'_x\cdot\d x+y'_x\d^2x.
+$$
+对 $\d y'_x$ 应用一阶微分的形式不变性, 有 $\d y'_x=y''_{x^2}\d x$, 于是
+\begin{equation}\label{eq:second_differential_composite}
+\d^2y=y''_{x^2}\d x^2+y'_x\d^2x.
+\end{equation}
+当 $x$ 本身是自变量时, $\d x$ 为常数, 所以 $\d^2x=0$,
+上式便成为 \eqref{eq:nth_differential} 的二阶情形 $\d^2y=y''_{x^2}\d x^2$.
+
+例如, 设 $y=x^2$. 当 $x$ 是自变量时,
+$$
+\d y=2x\d x,\qquad \d^2y=2\d x^2.
+$$
+现在令 $x=t^2$, 则 $y=t^4$. 直接关于 $t$ 求微分, 得
+$$
+\d y=4t^3\d t,\qquad \d^2y=12t^2\d t^2.
+$$
+把 $x=t^2$ 和 $\d x=2t\d t$ 代入原来的一阶微分式 $\d y=2x\d x$ 中, 就能得到 $4t^3\d t$.
+若在原来的二阶微分式 $\d^2y=2\d x^2$ 中作同样的代换, 却只得到 $8t^2\d t^2$ 而不是 $12t^2\d t^2$.
+这就是高阶微分形式不变性的破坏.
+根本原因在于此时应当用式 \eqref{eq:second_differential_composite}
+$$
+\d^2y=2\d x^2+2x\d^2x.
+$$
+代入 $x=t^2$、$\d x=2t\d t$ 和 $\d^2x=2\d t^2$, 就得到 $12t^2\d t^2$.
+
+因此, 改取 $t$ 为自变量后, 二阶微分一般要用 \eqref{eq:second_differential_composite} 的两项来表示.
+继续求三阶及更高阶微分时, 还会出现更多的附加项.
+所以在用下列比值表示高阶导数时,
+\begin{equation}\label{eq:higher_derivative_differential_ratios}
+y''_{x^2}=\frac{\d^2y}{\d x^2},\qquad
+y'''_{x^3}=\frac{\d^3y}{\d x^3},\qquad\ldots,
+\end{equation}
+应以 $x$ 为自变量来求这些微分, 并取 $\d x\ne0$.
+
+\subsection{参变量微分法}\label{subsec:121}
+尽管 \eqref{eq:higher_derivative_differential_ratios} 中的高阶微分须关于 $x$ 取,
+我们仍可用关于参变量 $t$ 取得的微分来表示 $y$ 关于 $x$ 的各阶导数, 只是它们将变得更为复杂.
+设 $y=f(x)$, $x=\varphi(t)$, 并假定相应的各阶导数存在且有限.
+以下各微分均关于 $t$ 取, 依次有
+$$
+y'_x=\frac{\d y}{\d x},\qquad
+y''_{x^2}
+=\frac{\d y'_x}{\d x}
+=\frac{\d\brac{\dfrac{\d y}{\d x}}}{\d x}
+=\frac{1}{\d x}\cdot\frac{\d x\d^2y-\d^2x\d y}{\d x^2},
+$$
+即
+\begin{equation}\label{eq:parametric_second_derivative_differentials}
+y''_{x^2}=\frac{\d x\d^2y-\d^2x\d y}{\d x^3}.
+\end{equation}
+类似地,
+\begin{equation}\label{eq:parametric_third_derivative_differentials}
+y'''_{x^3}
+=\frac{\d x\brac{\d x\d^3y-\d^3x\d y}
+-3\d^2x\brac{\d x\d^2y-\d^2x\d y}}{\d x^5}.
+\end{equation}
+等等, 更高阶的导数可以依次照此求出.
+若取 $x$ 为自变量, 则 $\d^2x,\d^3x,\ldots$ 均为零,
+这些公式就化为 \eqref{eq:higher_derivative_differential_ratios} 中的比值.
+
+这种逐次求导的方法称为\emph{参变量微分法}\index{canbianliangweifenfa@参变量微分法}.
+若 $x$ 和 $y$ 由参变量 $t$ 给出:
+$$
+x=\varphi(t),\qquad y=\psi(t),
+$$
+并且 $\varphi$ 和 $\psi$ 在所考察的区间内有相应阶数的有限导数, 又处处有 $\varphi'(t)\ne0$,
+那么如 \emref{subsec:106} 所述, 由此可以把 $y$ 表为 $x$ 的函数 $y=f(x)$,
+并由上述微分公式求得各阶导数.
+
+有时用 $x$ 和 $y$ 关于 $t$ 的导数表示这些公式更方便.
+将前三阶导数式的分子和分母分别同除以 $\d t,\d t^3,\d t^5$,
+并应用 \eqref{eq:nth_differential}, 就得到
+\phantomsection\label{eq:parametric_first_derivative}
+$$
+y'_x
+=\frac{\dfrac{\d y}{\d t}}{\dfrac{\d x}{\d t}}
+=\frac{y'_t}{x'_t},
+$$
+\phantomsection\label{eq:parametric_second_derivative}
+$$
+y''_{x^2}
+=\frac{\dfrac{\d x}{\d t}\cdot\dfrac{\d^2y}{\d t^2}
+-\dfrac{\d^2x}{\d t^2}\cdot\dfrac{\d y}{\d t}}
+{\brac{\dfrac{\d x}{\d t}}^3}
+=\frac{x'_t y''_{t^2}-x''_{t^2}y'_t}{(x'_t)^3},
+$$
+以及
+\phantomsection\label{eq:parametric_third_derivative}
+$$
+y'''_{x^3}
+=\frac{x'_t\brac{x'_t y'''_{t^3}-x'''_{t^3}y'_t}
+-3x''_{t^2}\brac{x'_t y''_{t^2}-x''_{t^2}y'_t}}{(x'_t)^5}.
+$$
+
+\subsection{有限差分}\label{subsec:122}
+设函数 $f(x)$ 定义在区间 $\mathcal{X}$ 上, 并固定一个非零增量 $\Delta x$.
+这个增量可以为正, 也可以为负.
+并设以下使用的 $x+\Delta x$ 均在 $\mathcal{X}$ 内.
+函数 $f$ 的\emph{一阶差分}\index{youxianchafen@有限差分}定义为
+\[
+    \Delta f(x)=f(x+\Delta x)-f(x).
+\]
+对一阶差分再取一次差分, 就得到\emph{二阶差分}
+\[
+\begin{aligned}
+    \Delta^2f(x)&=\Delta[\Delta f(x)]\\
+    &=\Delta f(x+\Delta x)-\Delta f(x)\\
+    &=f(x+2\Delta x)-2f(x+\Delta x)+f(x).
+\end{aligned}
+\]
+由此用同一个增量 $\Delta x$ 归纳定义 $n$ 阶差分:
+\[
+    \Delta^nf(x)=\Delta[\Delta^{n-1}f(x)].
+\]
+注意到, 它可用下列公式直接计算:
+\[
+\begin{aligned}
+    \Delta^nf(x)
+    &=\sum_{i=0}^{n}(-1)^i\binom{n}{i}f\bigl(x+(n-i)\Delta x\bigr)\\
+    &=f(x+n\Delta x)-n f\bigl(x+(n-1)\Delta x\bigr)\\
+    &\quad+\frac{n(n-1)}{2}f\bigl(x+(n-2)\Delta x\bigr)
+      -\cdots+(-1)^nf(x).
+\end{aligned}
+\]
+可见, $n$ 阶差分只用到函数在等距分点
+\[
+    x,\ x+\Delta x,\ x+2\Delta x,\ \ldots,\ x+n\Delta x
+\]
+上的值.
+这个公式很容易用数学归纳法证明, 在此不多赘述.
+
+现在把这些有限差分同导数和微分比较一下.
+
+先取 $\Delta x>0$, 设 $n\ge1$.
+若 $f$ 在闭区间 $[x_0,x_0+n\Delta x]$ 上连续, 且有连续的各阶导数
+\[
+    f'(x),f''(x),\ldots,f^{(n-1)}(x)
+\]
+(当 $n=1$ 时, 指的是 $f$ 在该闭区间上连续),
+又在开区间 $(x_0,x_0+n\Delta x)$ 上有有限的 $n$ 阶导数 $f^{(n)}(x)$,
+则 $n$ 阶差分与 $n$ 阶导数有关系
+\begin{equation}\label{eq:finite_difference_mean_value}
+    \Delta^nf(x_0)=f^{(n)}(\xi_n)(\Delta x)^n,
+    \qquad x_0<\xi_n<x_0+n\Delta x.
+\end{equation}
+当 $n=1$ 时, 这就是 \emref{subsec:112} 的有限增量公式.
+该公式可以由数学归纳法证明.
+设公式对 $n-1$ 阶差分成立, 其中 $n\ge2$. 函数
+\[
+    \Delta f(x)=f(x+\Delta x)-f(x)
+\]
+在 $[x_0,x_0+(n-1)\Delta x]$ 上连续并有连续的各阶导数直至 $n-2$ 阶,
+在其内部有有限的 $n-1$ 阶导数.
+对 $\Delta f$ 应用归纳假设, 就得到
+\begin{equation}\label{eq:finite_difference_induction_step}
+\begin{aligned}
+    \Delta^{n-1}[\Delta f(x_0)]
+    &=\Delta^nf(x_0)\\
+    &=\bigl[f^{(n-1)}(\xi_{n-1}+\Delta x)
+      -f^{(n-1)}(\xi_{n-1})\bigr](\Delta x)^{n-1},
+\end{aligned}
+\end{equation}
+其中 $x_0<\xi_{n-1}<x_0+(n-1)\Delta x$.
+对方括号内的差再应用有限增量公式,\footnote{函数 $f^{(n-1)}$ 在
+$[\xi_{n-1},\xi_{n-1}+\Delta x]$ 上连续, 并且在其内部有有限导数 $f^{(n)}$,
+因而满足有限增量公式的条件.}
+就得到 \eqref{eq:finite_difference_mean_value}, 并且
+\[
+    x_0<\xi_{n-1}<\xi_n<\xi_{n-1}+\Delta x<x_0+n\Delta x.
+\]
+若 $\Delta x<0$, 可对 $g(u)=f(-u)$ 从 $u_0=-x_0$ 出发取正增量 $-\Delta x$.
+同样得到式 \eqref{eq:finite_difference_mean_value}、\eqref{eq:finite_difference_induction_step}.
+
+有意思的是,
+若 $f^{(n)}$ 在 $x_0$ 处也存在且连续,
+则对 \eqref{eq:finite_difference_mean_value} 左右两式同时除以 $(\Delta x)^n$,
+在 $\Delta x\to0$时, 有 $\xi_n\to x_0$, 那么可以得到
+\begin{equation}\label{eq:derivative_from_finite_difference}
+    f^{(n)}(x_0)=\lim_{\Delta x\to0}\frac{\Delta^nf(x_0)}{(\Delta x)^n}.
+\end{equation}
+这个公式用一次极限就可以求出 $n$ 阶导数.
+$n=1$ 时这其实就是导数定义, 接下来我们证明下一般的情况.
+
+假设 $f$ 在 $x_0$ 的某个邻域内存在导数
+$$
+f'(x),\ f''(x),\ \ldots,\ f^{(n-1)}(x),
+$$
+则在 $\abs{\Delta x}$ 充分小时, $\Delta f$ 仍有有限的 $n-1$ 阶导数,
+可用式 \eqref{eq:finite_difference_induction_step}.
+接下来估计式 \eqref{eq:finite_difference_induction_step} 中括号里面的式子
+$$
+f^{(n-1)}(\xi_{n-1})-f^{(n-1)}(\xi_{n-1}+\Delta x)
+$$
+由于 $f^{(n)}(x_0)$ 存在且有限,应用 \emref{subsec:96} 的增量公式, 得
+\[
+\begin{aligned}
+    f^{(n-1)}(\xi_{n-1})-f^{(n-1)}(x_0)
+    &=f^{(n)}(x_0)(\xi_{n-1}-x_0)+\alpha (\xi_{n-1}-x_0),\\
+    f^{(n-1)}(\xi_{n-1}+\Delta x)-f^{(n-1)}(x_0)
+    &=f^{(n)}(x_0)(\xi_{n-1}+\Delta x-x_0)+\beta (\xi_{n-1}+\Delta x-x_0),
+\end{aligned}
+\]
+其中 $\alpha,\beta$ 都随 $\Delta x\to0$ 而趋于零.
+两式相减, 再代入 \eqref{eq:finite_difference_induction_step}, 得
+\[
+    \Delta^nf(x_0)=\bigl[f^{(n)}(x_0)+\gamma\bigr](\Delta x)^n.
+\]
+其中 $\gamma$ 是新的无穷小.
+两端除以 $(\Delta x)^n$ 并取极限, 即得 \eqref{eq:derivative_from_finite_difference}.
+
+然而, 即使 $f^{(n)}(x_0)$ 不存在, \eqref{eq:derivative_from_finite_difference}
+右端的极限也可能存在.\footnote{因此这个极限式不能作为与原定义等价的 $n$ 阶导数定义.}
+例如, 令
+\[
+    f(x)=
+    \begin{cases}
+        x^3\sin\dfrac1x,&x\ne0,\\
+        0,&x=0,
+    \end{cases}
+\]
+并取 $x_0=0$. 此时
+\[
+    f'(x)=3x^2\sin\frac1x-x\cos\frac1x\quad(x\ne0),
+    \qquad f'(0)=0.
+\]
+但 $f''(0)$ 不存在, 因为下式在 $\Delta x\to0$ 时没有极限:
+\[
+    \frac{f'(\Delta x)-f'(0)}{\Delta x}
+    =3\Delta x\sin\frac1{\Delta x}-\cos\frac1{\Delta x}
+\]
+可是却有
+\[
+    \frac{\Delta^2f(0)}{(\Delta x)^2}
+    =\frac{f(2\Delta x)-2f(\Delta x)+f(0)}{(\Delta x)^2}=8\Delta x\sin\frac1{2\Delta x}
+      -2\Delta x\sin\frac1{\Delta x}\longrightarrow0.
+\]
