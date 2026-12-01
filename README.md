@@ -6,7 +6,7 @@
 
 **[下载第一卷最新发布 PDF](https://github.com/Yuufang/Mathematical-Analysis/raw/refs/heads/main/%E7%AC%AC%E4%B8%80%E5%8D%B7/main.pdf?download=1)**
 
-截至 **2026-11-23**，第一卷已审核发布第 **1—119 小节**，发布 PDF 共 **202 页**，涵盖绪论“实数”、第一章“极限论”、第二章“一元函数”，以及第三章的导数、微分、微分学基本定理和高阶导数与高阶微分。原书扫描本不随源码提供。
+截至 **2026-12-01**，第一卷已审核发布第 **1—122 小节**，PDF 共 **206 页**。内容涵盖绪论“实数”、第一章“极限论”、第二章“一元函数”，以及第三章前四节的导数、微分、微分学基本定理和高阶导数及高阶微分，末节为“有限差分”。原书扫描本另行获取。
 
 ## 源码结构
 
@@ -54,7 +54,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-输出为同目录的 `main.pdf`。两份索引数据均需处理，目前仅打印名词索引。若仍提示交叉引用变化，继续编译；索引页码变化时重新运行对应 `texindy`，再编译至稳定。
+输出为同目录的 `main.pdf`。发布版生成名词、人名两份索引数据，PDF 打印名词索引。若仍提示交叉引用变化，继续编译；索引页码变化时重新运行对应 `texindy`，再编译至稳定。
 
 当前第一卷无需单独运行 Biber；添加参考文献数据及引用后，再按 biblatex 流程运行 Biber。也可使用编辑器调用以上命令，不依赖维护者的 VS Code 配置。
 
